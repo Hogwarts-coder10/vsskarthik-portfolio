@@ -5,10 +5,10 @@ links:[["GitHub","https://github.com/Hogwarts-coder10"],["LinkedIn","https://www
 const P=[
 {id:"kedis-python",name:"kedis-python",tags:["python","systems"],short:"A Redis-inspired in-memory store built from scratch.",repo:"https://github.com/Hogwarts-coder10/kedis-python",
  desc:"An in-memory data store built to explore system design, concurrency and real-world backend architecture.",
- pts:["KESP, a custom binary wire protocol","asyncio networking","Master-replica replication","Optimistic-locking transactions with WATCH and UNWATCH","Storage layer moving onto CDSA through a CPython extension"]},
+ pts:["KESP, a custom binary wire protocol","asyncio networking","Master-replica replication","Optimistic-locking transactions with WATCH and UNWATCH"]},
 {id:"cdsa",name:"CDSA",tags:["c","systems"],short:"A zero-dependency, memory-safe data structures library in C.",repo:"https://github.com/Hogwarts-coder10/CDSA",
  desc:"The foundation the rest of my systems work sits on.",
- pts:["Vector, HashMap, SkipList, ART, RingBuffer and more","Zero dependencies, memory-safe design","Powers a CPython extension for kedis-python"]},
+ pts:["Vector, HashMap, SkipList, ART, RingBuffer and more","Zero dependencies, memory-safe design"]},
 {id:"anchor-med",name:"Anchor-Med",tags:["python","systems","electron"],short:"Offline-first medical inventory on a custom B-Tree engine.",repo:"https://github.com/Hogwarts-coder10/Anchor-Med",
  desc:"An offline-first, P2P medical inventory system with its own storage engine.",
  pts:["Custom Python B-Tree engine","WAL-based crash recovery","Electron and React frontend"]},
