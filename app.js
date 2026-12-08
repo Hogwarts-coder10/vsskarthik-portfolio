@@ -35,8 +35,3 @@ function render(){
 }
 addEventListener("hashchange",render);render();
 document.querySelectorAll("[data-home]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();history.pushState("",document.title,location.pathname);render();}));
-const tb=$("#theme"),root=document.documentElement;
-function setTheme(t){root.dataset.theme=t;tb.textContent=t==="dark"?"Alabaster":"Ink";try{localStorage.setItem("theme",t)}catch(e){}}
-let saved=null;try{saved=localStorage.getItem("theme")}catch(e){}
-setTheme(saved||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
-tb.addEventListener("click",()=>setTheme(root.dataset.theme==="dark"?"light":"dark"));
