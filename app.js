@@ -19,6 +19,22 @@ const P = [
     short: "A Redis-inspired in-memory store built from scratch.",
     repo: "https://github.com/Hogwarts-coder10/kedis-python",
     desc: "An in-memory data store built to explore system design, concurrency and real-world backend architecture.",
+    imgs: [
+      {
+        src: "img/kedis-python-1.webp",
+        w: 640,
+        h: 800,
+        alt: "Terminal screenshot of the Kedis database client splash screen, with a connection failed message and options to retry, continue in standalone mode or exit",
+        cap: "The client falls back to standalone mode when the network database is unreachable.",
+      },
+      {
+        src: "img/kedis-python-2.webp",
+        w: 1211,
+        h: 590,
+        alt: "Terminal screenshot of the I/O drivetrain menu offering appendfsync always or everysec, followed by startup checks and the echo prompt",
+        cap: "Choosing the persistence mode: appendfsync always for safety or everysec for speed.",
+      },
+    ],
     pts: [
       "KESP, a custom binary wire protocol",
       "asyncio networking",
@@ -34,6 +50,15 @@ const P = [
     short: "A zero-dependency, memory-safe data structures library in C.",
     repo: "https://github.com/Hogwarts-coder10/CDSA",
     desc: "The foundation the rest of my systems work sits on.",
+    imgs: [
+      {
+        src: "img/cdsa-1.webp",
+        w: 989,
+        h: 955,
+        alt: "Terminal output of ctest in the build-san directory showing all 20 CDSA tests passing",
+        cap: "ctest from the build-san directory: 20 of 20 tests passing.",
+      },
+    ],
     pts: [
       "Vector, HashMap, SkipList, ART, RingBuffer and more",
       "Zero dependencies, memory-safe design",
@@ -48,6 +73,22 @@ const P = [
     short: "A from-scratch reinforcement learning library with a C++ core.",
     repo: "https://github.com/Hogwarts-coder10/Phala",
     desc: "A reinforcement learning library written from scratch, with a C++20 core and a Python API. Classical RL comes first, with deep RL planned after the first release.",
+    imgs: [
+      {
+        src: "img/phala-1.webp",
+        w: 1190,
+        h: 672,
+        alt: "Line chart titled QLearning on 4x4 GridWorld: episode return rises from about minus 0.6 to about 0.7 over 300 episodes",
+        cap: "Q-learning on a 4x4 GridWorld: episode return climbs from about -0.6 to about 0.7 over 300 episodes.",
+      },
+      {
+        src: "img/phala-2.webp",
+        w: 1400,
+        h: 810,
+        alt: "Heatmap of a 4x4 gridworld showing the learned policy as arrows over state values from 0 to 1, with the goal in the bottom-right corner",
+        cap: "The learned policy as arrows over the state-value heatmap, goal in the bottom-right corner.",
+      },
+    ],
     pts: [
       "C++20 core exposed to Python through nanobind",
       "Classical methods first: MDPs, dynamic programming, Monte Carlo, temporal difference and planning",
@@ -62,6 +103,15 @@ const P = [
     short: "Offline-first medical inventory on a custom B-Tree engine.",
     repo: "https://github.com/Hogwarts-coder10/Anchor-Med",
     desc: "An offline-first, P2P medical inventory system with its own storage engine.",
+    imgs: [
+      {
+        src: "img/anchor-med-1.webp",
+        w: 1600,
+        h: 851,
+        alt: "Screenshot of the Anchor-Med desktop app: a dashboard with batch, low stock and expiring counters, a table of medicine batches with quantity controls, and a sync node panel in the sidebar",
+        cap: "The dashboard: live batch records with quantity controls, and a sync node panel for peer-to-peer sync.",
+      },
+    ],
     pts: [
       "Custom Python B-Tree engine",
       "WAL-based crash recovery",
@@ -98,6 +148,15 @@ const P = [
     repo: "https://github.com/Hogwarts-coder10/Blitz-ColdEmail",
     live: "https://blitz-outreach.vercel.app",
     desc: "A local-first, deterministic cold outreach engine built for engineering networking across Indian startups. A FastAPI backend and a Vite frontend, deployed on Vercel.",
+    imgs: [
+      {
+        src: "img/blitz-1.webp",
+        w: 1400,
+        h: 834,
+        alt: "The Blitz landing page: a headline about cold outreach to Indian founders grounded in proof of work, two buttons, and four stat cards, over a blue halftone image of a tower",
+        cap: "The Blitz landing page.",
+      },
+    ],
     pts: [
       "Ingests a CV and extracts verified engineering proof of work",
       "Ranks 20 curated startups and founders with transparent overlap explanations",
@@ -107,10 +166,7 @@ const P = [
     ],
   },
 ];
-const $ = (s) => document.querySelector(s),
-  list = $("#projects"),
-  detail = $("#detail"),
-  split = $("#split");
+const $ = (s) => document.querySelector(s);
 const esc = (s) =>
   s.replace(
     /[&<>"]/g,
@@ -118,37 +174,49 @@ const esc = (s) =>
   );
 const tags = (t, s) =>
   `<ul class="tags">${s ? `<li class="tag out">${esc(s)}</li>` : ""}${t.map((x) => `<li class="tag">${esc(x)}</li>`).join("")}</ul>`;
-list.innerHTML = P.map(
-  (p, i) =>
-    `<li><a class="row" href="#${p.id}" data-id="${p.id}"><span class="rank">${i + 1}</span><h2>${esc(p.name)}</h2><p>${esc(p.short)}</p>${tags(p.tags, p.status)}</a></li>`,
-).join("");
-const linkBox = (ls) =>
-  `<div class="links">${ls.map(([n, u]) => `<a href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}><span>${esc(n)}</span><span aria-hidden="true">↗</span></a>`).join("")}</div>`;
-function render() {
-  const id = location.hash.slice(1),
-    p = P.find((x) => x.id === id);
-  document
-    .querySelectorAll(".row")
-    .forEach((r) => r.setAttribute("aria-current", r.dataset.id === id));
-  split.classList.toggle("open", !!p || id === "about");
-  const back =
-    '<button class="back" onclick="location.hash=\'\'">Back to projects</button>';
-  if (p) {
-    document.title = p.name + " — Karthik";
-    detail.innerHTML = `${back}<h1>${esc(p.name)}</h1>${tags(p.tags, p.status)}<p class="lede" style="margin-top:1.25rem">${esc(p.desc)}</p><h3>What it does</h3><ul class="pts">${p.pts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${linkBox([["View repository", p.repo]].concat(p.live ? [["Live site", p.live]] : []))}`;
-  } else {
-    document.title = "Karthik — Systems & ML";
-    detail.innerHTML = `<h1>${esc(ME.name)}</h1><p class="lede">${esc(ME.bio)}</p><p class="lede">${esc(ME.about)}</p><h3>Focus</h3><ul class="pts">${ME.focus.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><h3>Find me</h3>${linkBox(ME.links)}`;
-    if (window.matchMedia("(max-width:760px)").matches) split.classList.remove("open");
-  }
-  if (p) detail.scrollTop = 0;
-}
-addEventListener("hashchange", render);
-render();
-document.querySelectorAll("[data-home]").forEach((a) =>
-  a.addEventListener("click", (e) => {
-    e.preventDefault();
-    history.pushState("", document.title, location.pathname);
-    render();
-  }),
+const figs = (a) =>
+  a
+    ? `<div class="figs">${a
+        .map(
+          (i) =>
+            `<figure><a href="${esc(i.src)}" target="_blank" rel="noopener"><img src="${esc(i.src)}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}"></a><figcaption>${esc(i.cap)}</figcaption></figure>`,
+        )
+        .join("")}</div>`
+    : "";
+$("#name").textContent = ME.name;
+$("#bio").textContent = ME.bio;
+$("#about-text").textContent = ME.about;
+$("#focus").innerHTML = ME.focus.map((x) => `<li class="reveal">${esc(x)}</li>`).join("");
+$("#links").innerHTML = ME.links
+  .map(
+    ([n, u]) =>
+      `<li class="reveal"><a href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(n)} ↗</a></li>`,
+  )
+  .join("");
+$("#projects").innerHTML = P.map((p, i) => {
+  const links = `<a href="${esc(p.repo)}" target="_blank" rel="noopener">Repository ↗</a>${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">Live site ↗</a>` : ""}`;
+  return `<article class="proj reveal${p.imgs ? "" : " noimg"}" id="${p.id}"><div class="txt"><p class="n">${String(i + 1).padStart(2, "0")}</p><h3>${esc(p.name)}</h3>${tags(p.tags, p.status)}<p class="desc">${esc(p.desc)}</p><ul class="pts">${p.pts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p class="plinks">${links}</p></div>${figs(p.imgs)}</article>`;
+}).join("");
+const io = new IntersectionObserver(
+  (es) =>
+    es.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    }),
+  { threshold: 0.12 },
 );
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+const nav = $("#nav");
+const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+const goToHash = () => {
+  if (location.hash.length < 2) return;
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) target.scrollIntoView({ behavior: "instant" });
+};
+if (document.readyState === "complete") goToHash();
+else addEventListener("load", goToHash);

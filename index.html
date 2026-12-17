@@ -8,27 +8,44 @@
       name="description"
       content="Systems and ML projects by V SS Karthik: database internals, a Redis-style store, a C data structures library and ML interpretability."
     />
+    <script>
+      document.documentElement.className = "js";
+    </script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="top" id="site-header">
-      <a class="brand" href="#" data-home aria-label="Karthik, home"
+    <header class="nav" id="nav">
+      <a class="brand" href="#top" aria-label="Karthik, back to top"
         ><span class="mark" aria-hidden="true">K</span>Karthik</a
       >
-    </header>
-
-    <main class="split" id="split">
-      <nav class="list" aria-label="Projects"><ol id="projects"></ol></nav>
-      <article class="detail" id="detail" tabindex="-1"></article>
-    </main>
-
-    <footer class="foot" id="site-footer">
-      <span class="brand">V SS Karthik</span>
-      <nav class="flinks" aria-label="Elsewhere">
-        <a href="https://github.com/Hogwarts-coder10">GitHub</a>
-        <a href="https://www.linkedin.com/in/vsskarthik/">LinkedIn</a>
-        <a href="mailto:vsskartheek@gmail.com">Email</a>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <h1 id="name"></h1>
+        <p class="bio" id="bio"></p>
+        <p class="about" id="about-text"></p>
+        <p class="cta"><a href="#work">See the work ↓</a></p>
+      </section>
+      <section class="work" id="work">
+        <h2>Selected work</h2>
+        <div id="projects"></div>
+      </section>
+      <section class="focus" id="about">
+        <h2>What I focus on</h2>
+        <ul id="focus"></ul>
+      </section>
+      <section class="contact" id="contact">
+        <h2>Find me</h2>
+        <ul id="links"></ul>
+      </section>
+    </main>
+    <footer class="foot">
+      <span>V SS Karthik</span><a href="#top">Back to top ↑</a>
     </footer>
     <script src="app.js"></script>
   </body>

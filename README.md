@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio of V SS Karthik: systems and ML projects, shown in a split-screen master-detail layout (project list on the left, project details on the right). Plain HTML, CSS and JavaScript, with no build step.
+Personal portfolio of V SS Karthik: systems and ML projects on one continuous scrolling page. Plain HTML, CSS and JavaScript, with no build step.
 
 ## Run locally
 
@@ -13,17 +13,17 @@ Open http://localhost:8000.
 ## Structure
 
 ```
-index.html      page shell, header and footer
-style.css       layout, colour tokens, fonts
-app.js          project data and routing (#project-id)
+index.html      page: header, hero, work, focus, contact, footer
+style.css       layout and colour tokens, fonts, header/footer art
+app.js          your details and project data at the top, rendering below
 vercel.json     cache headers for /fonts and /img
 fonts/          Geist Serif, Satoshi (WOFF2)
-img/            header and footer halftone art
+img/            header and footer art, project screenshots
 ```
 
 ## Customise
 
-- **Add or reorder projects:** edit the `P` array in `app.js`. Each entry needs an `id`, `name`, `tags`, `short`, `desc`, `pts` and `repo`.
+- **Add or reorder projects:** edit the `P` array at the top of `app.js`. Each entry needs an `id`, `name`, `tags`, `short`, `desc`, `pts` and `repo`. Add `imgs` for screenshots and `live` for a live link. The order of the array is the order on the page.
 - **Colours:** change the tokens at the top of `:root` in `style.css`.
 
 ## Deploy
