@@ -15,7 +15,7 @@ const P = [
   {
     id: "kedis-python",
     name: "kedis-python",
-    tags: ["python", "systems"],
+    tags: ["python", "systems","in-memory db"],
     short: "A Redis-inspired in-memory store built from scratch.",
     repo: "https://github.com/Hogwarts-coder10/kedis-python",
     desc: "An in-memory data store built to explore system design, concurrency and real-world backend architecture.",
@@ -40,7 +40,6 @@ const P = [
       "asyncio networking",
       "Master-replica replication",
       "Optimistic-locking transactions with WATCH and UNWATCH",
-      "Storage layer moving onto CDSA through a CPython extension",
     ],
   },
   {
@@ -62,13 +61,12 @@ const P = [
     pts: [
       "Vector, HashMap, SkipList, ART, RingBuffer and more",
       "Zero dependencies, memory-safe design",
-      "Powers a CPython extension for kedis-python",
     ],
   },
   {
     id: "phala",
     name: "Phala",
-    tags: ["c++", "python", "ml"],
+    tags: ["c++", "python", "ml","rl"],
     status: "in progress",
     short: "A from-scratch reinforcement learning library with a C++ core.",
     repo: "https://github.com/Hogwarts-coder10/Phala",
